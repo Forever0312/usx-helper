@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="docs/icon.png" width="160" alt="USX-Helper Logo" />
-
 # USX-Helper（绍大助手）
 
 **绍兴大学教务助手 · HarmonyOS 原生应用**
@@ -14,37 +12,6 @@
 [![Release](https://img.shields.io/badge/download-HAP-success)](https://github.com/FengHDSL/XJAU-Helper/releases/download/v1.1.0/XJAU-Helper_v1.1.0.hap)
 
 </div>
-
----
-
-## 📱 应用截图
-
-<table align="center">
-  <tr>
-    <td align="center" width="200"><b>登录</b></td>
-    <td align="center" width="200"><b>首页</b></td>
-    <td align="center" width="200"><b>课程表</b></td>
-    <td align="center" width="200"><b>课程详情</b></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/01-login.png" width="180" alt="登录" /></td>
-    <td><img src="docs/screenshots/02-home.png" width="180" alt="首页" /></td>
-    <td><img src="docs/screenshots/03-schedule.png" width="180" alt="课程表" /></td>
-    <td><img src="docs/screenshots/04-schedule-detail.png" width="180" alt="课程详情" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>成绩查询</b></td>
-    <td align="center" width="200"><b>我的</b></td>
-    <td align="center" width="200"><b>考试查询</b></td>
-    <td align="center" width="200"><b>学业情况</b></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/05-score.png" width="180" alt="成绩查询" /></td>
-    <td><img src="docs/screenshots/06-mine.png" width="180" alt="我的" /></td>
-    <td><img src="docs/screenshots/07-exam.png" width="180" alt="考试查询" /></td>
-    <td><img src="docs/screenshots/08-academic.png" width="180" alt="学业情况" /></td>
-  </tr>
-</table>
 
 ---
 
@@ -149,9 +116,7 @@ node "C:/Users/panda/Downloads/Edge/command-line-tools/hvigor/bin/hvigorw.js" cl
 ```text
 XJAU-Helper/
 ├── AppScope/                # 应用级配置与图标
-├── docs/                    # README 资源
-│   ├── icon.png             # 应用图标
-│   └── screenshots/         # 应用截图
+├── docs/                    # 项目文档
 ├── entry/                   # 主模块
 │   └── src/main/
 │       ├── ets/             # ArkTS 源码

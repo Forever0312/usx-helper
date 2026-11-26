@@ -1,88 +1,18 @@
 <div align="center">
 
-<img src="docs/icon.png" width="160" alt="绍大助手 Logo" />
-
 # 绍大助手（USX-Helper）
 
 **绍兴大学教务助手 · HarmonyOS 原生应用**
 
 一款为绍兴大学学生打造的鸿蒙原生校园工具，集成登录、课表、成绩、考试、学业情况、校历信息、通知公告、空闲教室查询等常用功能于一体。注：非学校官方应用！非学校官方应用！
 
-> 本项目基于开源项目 [XJAU-Helper](https://github.com/FengHDSL/XJAU-Helper) 改造，已移除新闻栏目并适配绍兴大学校园站点。下方上游项目链接与截图仅作来源参考。
-
-[![Version](https://img.shields.io/badge/version-1.3.9-blue)](https://github.com/FengHDSL/XJAU-Helper/releases/tag/v1.3.9)
-[![HarmonyOS](https://img.shields.io/badge/HarmonyOS%20NEXT%20(API%2026)-orange)](https://developer.huawei.com/consumer/cn/harmonyos/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Release](https://img.shields.io/badge/download-HAP-success)](https://github.com/FengHDSL/XJAU-Helper/releases/download/v1.3.9/XJAU-Helper_v1.3.9.hap)
+> 本项目基于开源项目 [XJAU-Helper](https://github.com/FengHDSL/XJAU-Helper) 改造，已移除新闻栏目并适配绍兴大学校园站点。下方上游项目链接仅作来源参考。
 
 </div>
 
 ---
 
-## 📦 下载安装
-
-- **GitHub Release**：[XJAU-Helper_v1.3.9.hap](https://github.com/FengHDSL/XJAU-Helper/releases/download/v1.3.9/XJAU-Helper_v1.3.9.hap)
-- **Gitee**：[XJAU-Helper](https://gitee.com/pandasoos/XJAU-Helper)
-- **HAP Store资源站**：[https://www.sydxky.cn/detail.php?id=796](https://www.sydxky.cn/detail.php?id=796)
-- **华为应用市场（邀测）**：[华为邀测](https://appgallery.huawei.com/link/invite-test-wap?taskId=c13bfdfb1acf9c45dd841d4a06402dac&invitationCode=7f0Oz56PxoP)，邀测邀请码：`7f0Oz56PxoP`
-
 ---
-
-## 应用截图
-
-### 手机端
-
-<table align="center">
-  <tr>
-    <td><img src="docs/screenshots/phone/01.jpg" width="180" /></td>
-    <td><img src="docs/screenshots/phone/02.jpg" width="180" /></td>
-    <td><img src="docs/screenshots/phone/03.jpg" width="180" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/phone/04.jpg" width="180" /></td>
-    <td><img src="docs/screenshots/phone/05.jpg" width="180" /></td>
-    <td><img src="docs/screenshots/phone/06.jpg" width="180" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/phone/07.jpg" width="180" /></td>
-    <td><img src="docs/screenshots/phone/08.jpg" width="180" /></td>
-    <td><img src="docs/screenshots/phone/09.jpg" width="180" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/phone/10.jpg" width="180" /></td>
-    <td></td>
-    <td></td>
-  </tr>
-</table>
-
-### 平板 / 大屏（横屏）
-
-<table align="center">
-  <tr>
-    <td><img src="docs/screenshots/pad/01.jpg" width="420" /></td>
-    <td><img src="docs/screenshots/pad/02.jpg" width="420" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/pad/03.jpg" width="420" /></td>
-    <td><img src="docs/screenshots/pad/04.jpg" width="420" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/pad/05.jpg" width="420" /></td>
-    <td><img src="docs/screenshots/pad/06.jpg" width="420" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/pad/07.jpg" width="420" /></td>
-    <td><img src="docs/screenshots/pad/08.jpg" width="420" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/pad/09.jpg" width="420" /></td>
-    <td><img src="docs/screenshots/pad/10.jpg" width="420" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/pad/11.jpg" width="420" /></td>
-    <td></td>
-  </tr>
-</table>
 
 ## 功能特性
 
@@ -97,7 +27,6 @@
 | 学业情况 | GPA、学分完成度、课程分类统计、学历预警；对接教务处官网「学期校历」文章通知 |
 | 日历 | 按月分块的正常日历样式，左右滑动查看月份，未开学/学期外日期灰色显示；支持手动调节开学 / 结束时间与自定义学期标题 |
 | 空闲教室查询 | 数据对接教务系统空闲教室查询页面，支持按校区/楼号/场地类别/时间筛选 |
-| 农大新闻 | 对接新闻网官网「农大要闻 / 综合新闻 / 教学科研 / 媒体农大」四大板块，支持站内搜索、收藏、分享、下拉刷新、滚动翻页 |
 | 外部链接页 | 应用内 WebView 浏览教务处官网/教务系统/新闻网任意页面，右上角**复制链接/分享**胶囊按钮（链接自动变成网页标题） |
 
 ### 桌面卡片
@@ -109,7 +38,7 @@
 
 ### 个性化设置
 
-- **主题色**：支持中国红、天空蓝、农大绿三色主题
+- **主题色**：支持中国红、天空蓝、绿色三色主题
 - **深色模式**：自动跟随系统深色模式开关
 - **课表样式**：自定义网格、表头、边框、底色、格子高度、圆角、文字大小与对齐
 - **课程颜色**：每门课程独立颜色，支持一键分配色
@@ -149,9 +78,7 @@
 ```text
 XJAU-Helper/
 ├── AppScope/                # 应用级配置与图标
-├── docs/                    # README 资源
-│   ├── icon.png             # 应用图标
-│   └── screenshots/         # 应用截图
+├── docs/                    # 项目文档
 ├── entry/                   # 主模块
 │   └── src/main/
 │       ├── ets/             # ArkTS 源码
@@ -192,6 +119,8 @@ XJAU-Helper/
 ---
 
 ## 致谢
+
+本项目基于开源项目 [XJAU-Helper](https://github.com/FengHDSL/XJAU-Helper) 改造
 
 本项目桌面卡片、界面布局与交互实现参考了 [**HiXD**](https://github.com/PollenWang6/HiXD)（西安电子科技大学校园助手），感谢该项目的开源分享与 UI 设计思路。
 
