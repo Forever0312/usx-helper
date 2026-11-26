@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>「绍大助手」隐私政策</title>
+  <style>
+    :root {
+      --bg-body: #f8f9fa;
+      --bg-container: #ffffff;
+      --text-primary: #333333;
+      --text-secondary: #4a5568;
+      --text-tertiary: #718096;
+      --text-heading: #2d3748;
+      --border-color: #eeeeee;
+      --border-heading: #e2e8f0;
+      --link-color: #3182ce;
+      --note-bg: #f5fafe;
+      --note-border: #4299e1;
+      --chip-bg: #f2f4f6;
+      --table-border: #e6e9ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-body: #121212;
+        --bg-container: #1e1e1e;
+        --text-primary: #e6e6e6;
+        --text-secondary: #b0b0b0;
+        --text-tertiary: #8a8a8a;
+        --text-heading: #f0f0f0;
+        --border-color: #2c2c2c;
+        --border-heading: #3a3a3a;
+        --link-color: #63b3ed;
+        --note-bg: #16222b;
+        --note-border: #2b6cb0;
+        --chip-bg: #262626;
+        --table-border: #333333;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 14px; line-height: 1.75;
+      font-family: -apple-system, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      background: var(--bg-container);
+      border-radius: 12px; padding: 18px 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    h1 { font-size: 19px; margin: 0 0 6px; color: var(--text-heading); text-align: center; }
+    .meta { text-align: center; font-size: 12px; color: var(--text-tertiary); margin-bottom: 16px; }
+    .meta span { display: inline-block; margin: 0 6px; }
+    h2 {
+      font-size: 15px; margin: 22px 0 8px; color: var(--text-heading);
+      padding-bottom: 6px; border-bottom: 1px solid var(--border-heading);
+    }
+    p { margin: 8px 0; color: var(--text-secondary); }
+    ul, ol { margin: 8px 0; padding-left: 20px; color: var(--text-secondary); }
+    li { margin: 4px 0; }
+    strong { color: var(--text-primary); }
+    .note {
+      background: var(--note-bg); border-left: 3px solid var(--note-border);
+      padding: 10px 12px; border-radius: 6px; margin: 12px 0;
+      font-size: 13px; color: var(--text-secondary);
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    th, td { border: 1px solid var(--table-border); padding: 7px 8px; text-align: left; color: var(--text-secondary); }
+    th { background: var(--chip-bg); color: var(--text-primary); font-weight: 600; }
+    .chip {
+      display: inline-block; background: var(--chip-bg);
+      padding: 2px 8px; border-radius: 6px; font-size: 12px; margin: 0 4px 4px 0;
+      color: var(--text-secondary);
+    }
+    a { color: var(--link-color); text-decoration: none; word-break: break-all; }
+    .footer { margin-top: 22px; font-size: 12px; color: var(--text-tertiary); text-align: center; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>「绍大助手」隐私政策</h1>
+  <div class="meta">
+    <span>版本：1.0</span>
+    <span>更新日期：2026 年 9 月 15 日</span>
+    <span>生效日期：2026 年 9 月 15 日</span>
+  </div>
+
+  <div class="note">
+    <strong>核心承诺：</strong>本应用为个人开发的<strong>非学校官方</strong>校园辅助工具。
+    我们只在你主动登录时处理必要的账号与教务信息，全部数据<strong>仅保存在你的设备本地</strong>，
+    <strong>不上传至开发者服务器，也不提供给任何第三方</strong>；本应用<strong>不含广告与统计 SDK</strong>，
+    不收集设备标识、位置、通讯录、相册等内容。
+  </div>
+
+  <h2>一、引言与适用范围</h2>
+  <p>1.1 本政策说明「绍大助手」（以下简称"本应用"）在你使用过程中如何处理（收集、使用、存储、共享与保护）相关信息，以及你享有的权利。</p>
+  <p>1.2 本政策适用于本应用的全部功能，包括登录、课程表、成绩查询、考试安排、学业情况、空闲教室查询、校历与通知公告、桌面卡片、个性主题与数据备份恢复等。</p>
+  <p>1.3 本政策与《用户协议》共同构成完整约定。若你不同意本政策，请勿登录或使用相关功能（可选择"仅浏览功能"，此模式下不会访问学校系统，也不产生任何登录信息）。</p>
+
+  <h2>二、我们处理哪些信息、为何处理</h2>
+  <table>
+    <tr><th>信息类型</th><th>具体内容</th><th>处理目的</th><th>是否可拒绝</th></tr>
+    <tr>
+      <td>账号凭据</td>
+      <td>你输入的校园账号（学号）与密码</td>
+      <td>向学校官方系统完成身份验证与登录</td>
+      <td>不登录则不收集（可用功能浏览）</td>
+    </tr>
+    <tr>
+      <td>教务与校园数据</td>
+      <td>课表、成绩、考试、学业情况、空闲教室、校历、通知公告等</td>
+      <td>在你登录后获取并在本机展示、离线缓存以便快速查看</td>
+      <td>不登录则不收集</td>
+    </tr>
+    <tr>
+      <td>个性化设置</td>
+      <td>主题色、壁纸（含你选择的图片或填写的图片地址）、课表样式、深色模式、桌面卡片配置等</td>
+      <td>保存你的偏好，使设置在下一次启动时生效</td>
+      <td>可随时在应用内修改或清除</td>
+    </tr>
+    <tr>
+      <td>本地运行日志</td>
+      <td>应用内"日志"页面记录的操作与错误信息</td>
+      <td>便于你自查问题与导出反馈</td>
+      <td>仅本地保存，可一键清空；不会自动上传</td>
+    </tr>
+  </table>
+  <p>2.1 我们<strong>不会</strong>收集：你的设备唯一标识（IMEI/OAID 等）、位置信息、通讯录、短信、通话记录、剪贴板内容、相册全量内容、其他应用列表。</p>
+  <p>2.2 我们<strong>不会</strong>将上述信息用于广告推送、用户画像或任何与校园辅助无关的用途。</p>
+
+  <h2>三、信息的存储与保护</h2>
+  <p>3.1 <strong>存储位置：</strong>全部信息保存在你的设备上、本应用的私有目录（<span class="chip">应用沙箱</span>）内，其他应用无法直接读取。</p>
+  <p>3.2 <strong>保存形式：</strong>登录密码以<strong>编码/加密形式</strong>保存，不以明文形式存储；教务数据为本地缓存；壁纸为你导入的图片文件。</p>
+  <p>3.3 <strong>保存期限：</strong>在你主动退出登录或卸载本应用前长期保存；卸载应用后，上述本地数据由系统一并删除。你也可以在应用内清除缓存、退出登录或删除已保存的账号与壁纸，以主动删除相关数据。</p>
+  <p>3.4 <strong>安全措施：</strong>我们通过应用沙箱隔离、凭据编码存储、仅在访问学校系统时建立网络连接等方式保护你的信息。请注意：<strong>任何技术措施都无法保证绝对安全</strong>，请同时妥善保管你的设备与账号密码。</p>
+
+  <h2>四、信息的对外提供与第三方说明</h2>
+  <p>4.1 本应用<strong>不会</strong>向开发者或任何第三方出售、出租、共享你的个人信息。</p>
+  <p>4.2 使用过程中必然会与以下对象发生必要的数据交互：</p>
+  <ul>
+    <li><strong>学校官方系统与网站</strong>（如教务系统、教务处网站）：用于登录与获取你在校的个人信息，其数据处理适用学校的相关规定；</li>
+    <li><strong>你主动填写的图片地址</strong>（个性主题中的"图像地址"功能）：应用会直接请求该地址下载图片作为壁纸，请自行确认该地址的合法性与可信性；</li>
+    <li><strong>华为系统能力</strong>：应用运行依赖系统提供的网络、网页渲染（WebView）与系统备份/恢复能力；当你使用系统级备份时，备份文件由系统在你的账号下管理，本应用不参与其传输；</li>
+    <li><strong>应用分发平台</strong>：通过应用市场分发与更新时，平台的统计与合规处理适用其自身政策。</li>
+  </ul>
+  <p>4.3 本应用<strong>未集成</strong>任何第三方广告、数据统计（如行为埋点）或社交登录 SDK。</p>
+  <p>4.4 仅在以下情形我们才会依法配合提供必要信息：法律法规明确要求、司法机关或行政机关依法定程序提出要求。</p>
+
+  <h2>五、系统权限说明</h2>
+  <p>5.1 本应用仅在实现对应功能时申请必要权限，具体如下：</p>
+  <ul>
+    <li><strong>网络权限（INTERNET）</strong>：访问学校系统获取课程、成绩等信息，以及下载你指定的壁纸图片；</li>
+    <li><strong>防窥屏能力（可选）</strong>：在支持的设备上提供防偷窥遮罩效果，用于成绩等隐私页面的保护；该能力依赖系统提供的接口，若不支持则相关效果自动关闭；</li>
+    <li><strong>文件选择器</strong>：当你选择图片作为壁纸或导出文件时，通过系统文件选择器由你手动指定文件，应用<strong>不申请相册与存储的宽泛权限</strong>。</li>
+  </ul>
+  <p>5.2 你可以随时在系统设置中查看或关闭相关权限；关闭后，对应功能可能不可用，但不影响其他功能。</p>
+
+  <h2>六、你的权利</h2>
+  <p>6.1 <strong>查阅与更正：</strong>你可以在应用内查看已保存的账号、主题与课表等设置，并随时修改。</p>
+  <p>6.2 <strong>删除：</strong>你可以退出登录、清除缓存、删除已保存账号或壁纸；如需彻底删除全部数据，可直接卸载本应用。</p>
+  <p>6.3 <strong>撤回同意：</strong>你可以通过停止使用、卸载应用的方式撤回授权；撤回不影响撤回前基于授权已进行的处理。</p>
+  <p>6.4 <strong>投诉与建议：</strong>如你认为个人信息权益受到侵害，可通过本政策末尾的联系方式与我们联系，我们将在合理期限内答复处理。</p>
+
+  <h2>七、未成年人保护</h2>
+  <p>7.1 本应用面向高校学生提供服务，原则上不面向未满 14 周岁的儿童。若你未满 14 周岁，请在监护人陪同下阅读本政策，并在取得监护人同意后使用。</p>
+  <p>7.2 若我们发现在未事先获得监护人同意的情况下收集了未成年人个人信息，将尽快予以删除。</p>
+
+  <h2>八、本政策的更新</h2>
+  <p>8.1 当服务内容、处理范围或法律法规发生变化时，我们可能更新本政策，并在应用内显著位置（如"关于应用"页面）提示，同时更新版本号与日期。</p>
+  <p>8.2 若更新涉及你的重大权益，我们将在更新生效前以显著方式提示。你不同意更新内容的，可以停止使用并卸载本应用。</p>
+
+  <h2>九、联系我们</h2>
+  <p>9.1 如对本政策或你的个人信息保护有任何疑问、意见或投诉，可通过以下渠道联系开发者：</p>
+  <p><a href="https://github.com/FengHDSL/XJAU-Helper/issues"><span class="chip">上游开源项目</span><span class="chip">FengHDSL/XJAU-Helper</span></a></p>
+  <p>9.2 我们将在收到你的请求后尽快处理并答复。</p>
+
+  <div class="note">
+    <strong>再次提示：</strong>本应用为个人开发的非官方工具，与学校无隶属关系；课程、成绩等数据以学校官方系统为准，本应用仅提供展示与辅助，不作为任何官方证明。
+  </div>
+
+  <div class="footer">© 绍大助手 · 数据仅存于你的设备本地，不上传、不共享</div>
+</div>
+</body>
+</html>
