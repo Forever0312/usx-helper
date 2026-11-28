@@ -231,8 +231,9 @@ export struct HomeView {
       this.updateLines = latest.items;
       this.updateDialog.open();
     }
-    // 功能浏览模式优先用 AppState.mockCurrentWeek > 0 指定的周次，确保所有功能有数据
-    if (AppState.mockCurrentWeek > 0) {
+    // 功能浏览模式（USE_MOCK=true）才用 AppState.mockCurrentWeek 固定周次；
+    // 真实登录后该值可能残留为 2，必须同时判断 USE_MOCK，否则真实周次被错误覆盖成第 2 周。
+    if (JwApi.USE_MOCK && AppState.mockCurrentWeek > 0) {
       this.currentWeek = AppState.mockCurrentWeek;
     } else {
       this.currentWeek = DateUtil.weekOfTerm(AppState.term, new Date());
@@ -1496,29 +1497,20 @@ export struct HomeView {
     return DateUtil.format(new Date());
   }
 
-  /** 今日所属教学周次（开学后返回对应周次；未开学返回 0）。自定义开学日时按自定义日推算 */
+  /**
+   * 今日所属教学周次（开学后返回对应周次；未开学返回 0）。
+   * 与首页 currentWeek、课程表统一走 DateUtil.weekOfTerm：开学日自定义优先，
+   * 否则用教务学期 startDate（绍兴大学 2026-2027-1 为 9-14）。
+   * 不再读校历表格 weekNumbers：预置校历源自上游 PDF，周次从 8-31（军训周）起算，
+   * 比真实 9-14 开学多 2 周（11-27 会被显示成"第十三周"）。
+   */
   private todayTeachingWeek(): number {
-    const cal: TeachingCalendar | null = this.teachingCal;
-    if (cal === null) {
-      return 0;
-    }
-    const today: string = this.effectiveToday();
+    const base: TermInfo = AppState.term;
+    let term: TermInfo = base;
     if (this.customTermStart.length > 0) {
-      const d: number = DateUtil.diffDays(DateUtil.parse(this.customTermStart), DateUtil.parse(today));
-      if (d < 0) {
-        return 0;
-      }
-      return Math.floor(d / 7) + 1;
+      term = { id: base.id, label: base.label, startDate: this.customTermStart, totalWeeks: base.totalWeeks };
     }
-    for (let r: number = 0; r < cal.rows.length; r++) {
-      const dates: string[] = cal.rows[r].dates;
-      for (let c: number = 0; c < dates.length; c++) {
-        if (dates[c] === today) {
-          return cal.weekNumbers[c] !== undefined ? cal.weekNumbers[c] : 0;
-        }
-      }
-    }
-    return 0;
+    return DateUtil.weekOfTerm(term, new Date());
   }
 
   /** 是否已开学（今日 >= 有效开学日，支持自定义） */

@@ -101,7 +101,9 @@ export struct ScheduleView {
     this.scheduleBg = DataStore.getScheduleBg();
     this.cfg = ScheduleConfig.load();
     this.customColors = this.loadCustomColors();
-    if (AppState.mockCurrentWeek > 0) {
+    // 功能浏览模式（USE_MOCK=true）才用固定周次；真实登录后 mockCurrentWeek 可能残留为 2，
+    // 必须同时判断 USE_MOCK，否则课程表恒显示第 2 周。
+    if (JwApi.USE_MOCK && AppState.mockCurrentWeek > 0) {
       this.currentWeek = AppState.mockCurrentWeek;
     } else {
       const week: number = DateUtil.weekOfTerm(AppState.term, new Date());
