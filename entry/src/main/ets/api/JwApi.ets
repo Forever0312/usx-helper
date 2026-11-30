@@ -251,9 +251,22 @@ export class JwApi {
     } else if (sp.length === 1) {
       date = sp[0];
     }
+    // 科目名：本校 ksmc 是笼统考试批次名（如"2601学期期末考试"），
+    // 真正的课程名在 kcmc（课表/成绩同名字段），必须优先取 kcmc，ksmc 只作兜底。
+    // 注意空串不会触发 ?? 兜底，必须显式判空后逐个回退
+    let courseName: string = (raw['kcmc'] as string) ?? '';
+    if (courseName.length === 0) {
+      courseName = (raw['kcksmc'] as string) ?? '';
+    }
+    if (courseName.length === 0) {
+      courseName = (raw['ksmc'] as string) ?? '';
+    }
+    if (courseName.length === 0) {
+      courseName = '未知考试';
+    }
     return {
-      id: `${raw['ksmc']}_${kssj}`,
-      courseName: (raw['ksmc'] as string) ?? '未知考试',
+      id: `${courseName}_${kssj}`,
+      courseName: courseName,
       date: date,
       timeRange: timeRange,
       location: (raw['cdbh'] as string) ?? '待定',
@@ -959,6 +972,11 @@ export class JwApi {
       throw e as Error;
     }
     const items: ESObject[] = (root['items'] as ESObject[]) ?? [];
+    // 诊断：记录首条原始字段，确认课程名到底在哪个字段（排查后确认可删）
+    if (items.length > 0) {
+      LogStore.logNet('考试', '样本', '原始字段',
+        { url: '/jwglxt/kwgl/kscx_cxXsksxxIndex.html', detail: JSON.stringify(items[0]) });
+    }
     const list: ExamItem[] = [];
     for (let i = 0; i < items.length; i++) {
       list.push(JwApi.mapExam(items[i]));
