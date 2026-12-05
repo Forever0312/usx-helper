@@ -19,7 +19,7 @@
  *    半模态弹窗内容用 `MaterialSheetPanel`，且 `bindSheet` 必须显式 `backgroundColor: Color.Transparent`。
  */
 import { SheetUtil } from '../common/SheetUtil';
-import { mediaquery } from '@kit.ArkUI';
+import { mediaquery, promptAction } from '@kit.ArkUI';
 import { JwApi } from '../api/JwApi';
 import { AppState } from '../common/AppState';
 import { Const, SectionTime } from '../common/Constants';
@@ -159,6 +159,8 @@ export struct HomeView {
   @State randomRestText: string = '';
   @State nextFutureCourse: NextFutureCourse | null = null;
   @State refreshing: boolean = false;
+  /** 会话过期提示是否已弹（避免多次刷新重复弹窗） */
+  private sessionExpiredPrompted: boolean = false;
   onSwitchTab: (index: number) => void = () => {
   };
   private landscapeListener: mediaquery.MediaQueryListener | null = null;
@@ -364,6 +366,35 @@ export struct HomeView {
       }
     }
     this.loading = false;
+    // 票据失效、自动续期失败：弹明确提示并引导一键重登，替代误导性的"网络异常/刷新失败"。
+    // 真实登录才提示；功能浏览模式跳过；同一实例只提示一次避免反复打扰。
+    if (AppState.sessionExpired && !JwApi.USE_MOCK && !this.sessionExpiredPrompted) {
+      this.promptSessionExpired();
+    }
+  }
+
+  /** 会话过期提示：明确告知需重新登录，确认后复用主页"重登"回调直达网页登录页 */
+  private promptSessionExpired(): void {
+    this.sessionExpiredPrompted = true;
+    this.getUIContext().getPromptAction().showDialog({
+      title: '登录已过期',
+      message: '学校统一身份认证的登录票据已失效，需要重新登录一次才能刷新数据。点击「重新登录」将打开网页完成认证。',
+      buttons: [
+        { text: '稍后', color: '#888888' },
+        { text: '重新登录', color: '#FF9800' }
+      ]
+    }).then((r: promptAction.ShowDialogSuccessResponse) => {
+      if (r.index === 1) {
+        // 直达网页登录页（跳过二次确认+全屏遮罩），票据失效必须手动完成 CAS 认证
+        if (AppState.onDirectWebRelogin !== null) {
+          AppState.onDirectWebRelogin();
+        } else if (AppState.onForceRelogin !== null) {
+          AppState.onForceRelogin();
+        }
+      }
+    }).catch(() => {
+      // 弹窗失败不阻断
+    });
   }
 
   /** 下拉刷新：重新加载首页全部数据 */

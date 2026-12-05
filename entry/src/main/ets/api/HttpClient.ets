@@ -33,6 +33,16 @@ export class HttpClient {
   private static cookie: string = '';
   /** 功能浏览模式（USE_MOCK）下短路所有网络请求，避免意外访问真实接口 */
   private static offlineMode: boolean = false;
+  /** 会话过期自动续期回调（由 JwApi 注册，避免 HttpClient 依赖 JwApi 的循环引用）。
+   *  返回 true 表示会话已恢复，可重试原请求。 */
+  private static sessionRecovery: (() => Promise<boolean>) | null = null;
+  /** 注册会话过期续期回调（JwApi 在模块初始化时调用一次） */
+  static setSessionRecovery(fn: () => Promise<boolean>): void {
+    HttpClient.sessionRecovery = fn;
+  }
+  /** 共享的续期任务：refreshAll 并行多请求同时过期时，只续期一次，其余请求一起等待，
+   *  避免"第一个续期中、其余跳过续期直接返回登录页"导致部分接口仍解析失败。 */
+  private static recoveryPromise: Promise<boolean> | null = null;
   /** 设置离线模式（功能浏览模式启用，HttpClient 所有请求直接返回空结果） */
   static setOfflineMode(value: boolean): void {
     HttpClient.offlineMode = value;
@@ -124,8 +134,24 @@ export class HttpClient {
     return HttpClient.cookie;
   }
 
+  /**
+   * 判断响应是否为"会话过期被踢回登录页"：HTTP 200 但响应体是登录页 HTML。
+   * 教务接口会话失效时服务端不返回 401，而是 200 + 登录页面，客户端当 JSON 解析就报
+   * "SyntaxError Invalid Token"，表现为"刷新失败/日历刷不出来"。据此识别并自动续期。
+   */
+  private static isLoginPageHtml(body: string): boolean {
+    if (body.length === 0) {
+      return false;
+    }
+    // 登录页 HTML 可能很大（实测约 31 万字符，login.js 在近 2 万字符处），取前 3 万足够覆盖特征；
+    // 正常数据接口返回 JSON，不会含 <html + "教学管理信息服务平台" 组合，据此判定不会误伤。
+    const head: string = body.substring(0, 30000);
+    return head.indexOf('login_slogin') >= 0 || head.indexOf('/cas/login') >= 0 ||
+      head.indexOf('login.js') >= 0 || (head.indexOf('<html') >= 0 && head.indexOf('教学管理信息服务平台') >= 0);
+  }
+
   private static async request(url: string, method: http.RequestMethod, body: string,
-    extraHeader: Record<string, string>): Promise<HttpResult> {
+    extraHeader: Record<string, string>, retried: boolean = false): Promise<HttpResult> {
     // 功能浏览模式默认断网；隐藏调试模式（AppState.debugNetwork）开启后允许联网
     if (HttpClient.offlineMode && !AppState.debugNetwork) {
       return { code: 0, body: '', cookie: HttpClient.cookie };
@@ -175,6 +201,30 @@ export class HttpClient {
           respHeaders: LogStore.respHeaderSummary(response.header as Object),
           body: text
         });
+      // 会话过期自动续期：HTTP 200 但响应是登录页 HTML → 用 CASTGC 静默换取新会话，重试一次。
+      // 仅在非续期流程、已注册回调、且是教务数据请求（/jwglxt 下非 login 接口）时触发。
+      const isLoginHtml: boolean = response.responseCode === 200 && HttpClient.isLoginPageHtml(text);
+      const isDataApi: boolean = url.indexOf('/jwglxt/') >= 0 && url.indexOf('login') < 0;
+      const recovery: (() => Promise<boolean>) | null = HttpClient.sessionRecovery;
+      if (isLoginHtml && isDataApi && !retried && recovery !== null) {
+        LogStore.log('会话', '过期', '检测到登录页', `重试前: ${url.substring(url.indexOf('/jwglxt'))}`);
+        // 并发共享同一次续期：多个请求同时过期时只创建一个续期任务
+        if (HttpClient.recoveryPromise === null) {
+          HttpClient.recoveryPromise = recovery()
+            .then((ok: boolean): boolean => ok)
+            .catch((e: Error): boolean => false);
+        }
+        const recovered: boolean = await HttpClient.recoveryPromise;
+        HttpClient.recoveryPromise = null;
+        if (recovered) {
+          AppState.sessionExpired = false;
+          LogStore.log('会话', '续期', '成功', '已用 CASTGC 换取新会话，重发原请求');
+          return await HttpClient.request(url, method, body, extraHeader, true);
+        }
+        // 票据失效，自动续期救不回来：置位让首页弹"登录已过期"提示（而非误导性的网络错误）
+        AppState.sessionExpired = true;
+        LogStore.log('会话', '续期', '失败', 'CASTGC 失效，已标记会话过期，等待首页引导重登');
+      }
       return { code: response.responseCode as number, body: text, cookie: HttpClient.cookie };
     } catch (e) {
       const cost: number = Date.now() - t0;

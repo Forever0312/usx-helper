@@ -55,6 +55,15 @@ export class JwApi {
 
   private static term: TermInfo = DateUtil.buildCurrentTerm();
 
+  /** 注册"会话过期自动续期"回调到 HttpClient（应用启动时调用一次）。
+   *  HttpClient 检测到教务接口返回登录页 HTML 时，会调用此回调用 CASTGC 换取新会话并重试。
+   *  用回调而非直接调用，避免 HttpClient ↔ JwApi 循环依赖。 */
+  static initSessionRecovery(): void {
+    HttpClient.setSessionRecovery(async (): Promise<boolean> => {
+      return await JwApi.silentCasRelogin();
+    });
+  }
+
   private static delay<T>(data: T, ms: number): Promise<T> {
     return new Promise<T>((resolve: (value: T) => void) => {
       setTimeout(() => {

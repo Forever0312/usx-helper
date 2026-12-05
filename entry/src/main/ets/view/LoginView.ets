@@ -103,6 +103,8 @@ export struct LoginView {
   };
   /** 自动重登模式（冷启动恢复登录态）：显示加载符号、禁用交互、静默登录 */
   autoRelogin: boolean = false;
+  /** 会话失效直达网页登录：进入登录页即自动弹出网页登录页（票据失效需手动 CAS 认证） */
+  openWebOnEntry: boolean = false;
   /** 前往登录页模式（不退出登录）：左上角显示返回按钮 */
   showBack: boolean = false;
   /** 返回按钮回调（showBack 时显示，点击返回应用首页） */
@@ -169,6 +171,10 @@ export struct LoginView {
       }
     }
     this.listenLandscape();
+    // 会话失效直达网页登录：跳过账号密码登录，直接进入服务大厅 CAS 网页认证
+    if (this.openWebOnEntry) {
+      this.openWebLogin();
+    }
   }
 
   /** 监听窗口尺寸/方向变化：窗口缩放或旋转时实时切换布局（判定规则见 ResponsiveUtil） */

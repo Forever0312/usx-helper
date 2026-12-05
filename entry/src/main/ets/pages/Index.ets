@@ -23,6 +23,8 @@ struct Index {
   @State showLoginOnly: boolean = false;
   /** 主页"重登"按钮触发时的全局遮罩（与 LoginView 自动重登共用 loading 效果） */
   @State forceReloginLoading: boolean = false;
+  /** 会话失效直达网页登录：切到登录页后让 LoginView 自动弹出网页登录页（无需二次确认/遮罩） */
+  @State openWebOnEntry: boolean = false;
   /** 系统深色模式（功能浏览水印颜色适配） */
   @StorageProp('isDarkMode') isDarkMode: boolean = false;
   /** 全局字重响应式订阅：表达式读 this.fwMode 才登记依赖，fwValue 声明即订阅 */
@@ -44,6 +46,15 @@ struct Index {
 
   /** 页面出现：初始化 AppStorage 兜底值并加载主界面 */
   aboutToAppear(): void {
+    // 注册"会话过期自动续期"：教务接口被踢回登录页时用 CASTGC 静默换会话并重试（须早于任何取数）
+    JwApi.initSessionRecovery();
+    // 会话失效"重新登录"：直达网页登录页（跳过二次确认+全屏遮罩，票据失效时 CAS 强制验证码无法静默）
+    AppState.onDirectWebRelogin = () => {
+      this.openWebOnEntry = true;
+      this.showLoginOnly = true;
+      this.forceReloginLoading = false;
+      this.autoRelogin = false;
+    };
     // 每日壁纸：已保存图像地址时，每天首次启动自动下载并应用新壁纸（静默，失败不影响启动）
     try {
       DailyWallpaper.ensureToday(this.getUIContext().getHostContext() as common.UIAbilityContext);
@@ -230,12 +241,16 @@ struct Index {
           LoginView({
             showBack: true,
             autoRelogin: false,
+            openWebOnEntry: this.openWebOnEntry,
             onBack: () => {
               this.showLoginOnly = false;
+              this.openWebOnEntry = false;
             },
             onSuccess: () => {
               // 在登录页完成登录后返回主页
               this.showLoginOnly = false;
+              this.openWebOnEntry = false;
+              AppState.sessionExpired = false;
               this.scheduleMockWatermark();
               if (!JwApi.USE_MOCK) {
                 HttpClient.setOfflineMode(false);
@@ -263,6 +278,7 @@ struct Index {
             this.autoRelogin = false;
             this.forceReloginLoading = false;
             this.showLoginOnly = false;
+            AppState.sessionExpired = false;
             this.scheduleMockWatermark();
             // 登录成功后：如果是真实登录（USE_MOCK=false）才开启网络、刷新数据
             if (!JwApi.USE_MOCK) {

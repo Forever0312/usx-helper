@@ -274,7 +274,10 @@ export struct ScheduleView {
         message: list.length > 0 ? `课表已更新（${list.length} 节）` : '教务系统暂无课表数据'
       });
     } catch (e) {
-      this.getUIContext().getPromptAction().showToast({ message: '刷新失败，请检查网络后重试' });
+      const msg: string = AppState.sessionExpired
+        ? '登录已过期，请返回首页重新登录'
+        : '刷新失败，请检查网络后重试';
+      this.getUIContext().getPromptAction().showToast({ message: msg });
     } finally {
       this.refreshingCourses = false;
     }

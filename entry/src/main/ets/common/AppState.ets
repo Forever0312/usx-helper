@@ -50,6 +50,21 @@ export class AppState {
    * 回调内部负责：弹"真正重新登录"提示 + 重新登录 + 跳回主页。
    */
   static onForceRelogin: (() => void) | null = null;
+
+  /** 会话失效后"重新登录"直达网页登录回调（Index 注入）。
+   *  与 onForceRelogin 的区别：跳过二次确认弹窗和全屏遮罩，直接切到登录页并自动弹出网页登录页，
+   *  用户只需在网页完成一次 CAS 认证即可回主页刷新。票据失效时 CAS 强制验证码，无法静默登录。 */
+  static onDirectWebRelogin: (() => void) | null = null;
+
+  /** 会话失效标记（CASTGC 票据过期，自动续期失败）。
+   *  网络层检测登录页且续期失败时置 true，首页监听到后弹"登录已过期"提示并引导一键重登；
+   *  登录成功 / 取数成功时清 false。用 AppStorage 存储以便 UI 响应式监听。 */
+  static get sessionExpired(): boolean {
+    return AppStorage.get<boolean>('sessionExpired') ?? false;
+  }
+  static set sessionExpired(value: boolean) {
+    AppStorage.setOrCreate('sessionExpired', value);
+  }
   /** 注册学期切换监听器（key 去重，组件 aboutToAppear 注册） */
   static registerTermListener(key: string, listener: () => void): void {
     const idx: number = AppState.termListenerKeys.indexOf(key);
